@@ -4,14 +4,24 @@
   ];
   programs.plasma = {
     enable = true;
+    workspace = {
+      clickItemTo = "open";
+      wallpaper = builtins.path {
+        path = ../../assets/89209550_p0.jpg;
+        name = "plasma-wallpaper";
+      };
+    };
     panels = [
       {
-        location = "top";
+        location = "bottom";
+        alignment = "center";
+        lengthMode = "fit";
+        hiding = "dodgewindows";
         widgets = [
           "org.kde.plasma.kickoff"
           "org.kde.plasma.icontasks"
           "org.kde.plasma.marginsseparator"
-          "org.kde.plasma.digitalclock"
+          # "org.kde.plasma.digitalclock"
         ];
       }
     ];

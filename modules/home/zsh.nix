@@ -5,6 +5,7 @@ _: {
     autosuggestion.enable = true;
     syntaxHighlighting.enable = true;
     shellAliases = {
+      ls = "lsd";
       ll = "ls -la";
       z = "zoxide";
     };
