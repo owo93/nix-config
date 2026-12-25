@@ -40,32 +40,7 @@
     LC_TIME = "th_TH.UTF-8";
   };
 
-  programs = {
-    niri.enable = true;
-    settings.spawn-at-startup = [
-      {
-        command = [
-          "wl-clip-persist"
-          "--clipboard"
-          "both"
-        ];
-      }
-      {
-        command = [
-          "sh"
-          "-c"
-          "wl-paste --type text --watch cliphist store"
-        ];
-      }
-      {
-        command = [
-          "sh"
-          "-c"
-          "wl-paste --type image --watch cliphist store"
-        ];
-      }
-    ];
-  };
+  programs.niri.enable = true;
   services.greetd = {
     enable = true;
     settings = {
