@@ -40,7 +40,32 @@
     LC_TIME = "th_TH.UTF-8";
   };
 
-  programs.niri.enable = true;
+  programs = {
+    niri.enable = true;
+    settings.spawn-at-startup = [
+      {
+        command = [
+          "wl-clip-persist"
+          "--clipboard"
+          "both"
+        ];
+      }
+      {
+        command = [
+          "sh"
+          "-c"
+          "wl-paste --type text --watch cliphist store"
+        ];
+      }
+      {
+        command = [
+          "sh"
+          "-c"
+          "wl-paste --type image --watch cliphist store"
+        ];
+      }
+    ];
+  };
   services.greetd = {
     enable = true;
     settings = {
@@ -48,29 +73,6 @@
         command = "${config.programs.niri.package}/bin/niri-session";
         user = "wilo";
       };
-      spawn-at-startup = [
-        {
-          command = [
-            "wl-clip-persist"
-            "--clipboard"
-            "both"
-          ];
-        }
-        {
-          command = [
-            "sh"
-            "-c"
-            "wl-paste --type text --watch cliphist store"
-          ];
-        }
-        {
-          command = [
-            "sh"
-            "-c"
-            "wl-paste --type image --watch cliphist store"
-          ];
-        }
-      ];
     };
   };
 
