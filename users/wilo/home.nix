@@ -11,6 +11,8 @@ in
     zoxide
     btop
     yazi
+    bat
+    lazygit
 
     firefox
   ];

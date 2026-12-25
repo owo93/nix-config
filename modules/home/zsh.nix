@@ -7,6 +7,7 @@ _: {
     shellAliases = {
       ls = "lsd";
       ll = "ls -la";
+      lg = "lazygit";
       z = "zoxide";
     };
 
