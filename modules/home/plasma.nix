@@ -7,7 +7,7 @@
     workspace = {
       clickItemTo = "open";
       wallpaper = builtins.path {
-        path = ../../assets/89209550_p0.jpg;
+        path = ../../assets/74851178_p0.png.jpg;
         name = "plasma-wallpaper";
       };
     };
@@ -19,7 +19,14 @@
         hiding = "dodgewindows";
         widgets = [
           "org.kde.plasma.kickoff"
-          "org.kde.plasma.icontasks"
+          {
+            name = "org.kde.plama.icontasks";
+            config = {
+              General.launchers = [
+                "applications:Alacritty.desktop"
+              ];
+            };
+          }
           "org.kde.plasma.marginsseparator"
           # "org.kde.plasma.digitalclock"
         ];
