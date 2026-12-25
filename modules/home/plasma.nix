@@ -19,15 +19,8 @@
         hiding = "dodgewindows";
         widgets = [
           "org.kde.plasma.kickoff"
-          {
-            name = "org.kde.plama.icontasks";
-            config = {
-              General.launchers = [
-                "applications:Alacritty.desktop"
-              ];
-            };
-          }
-          "org.kde.plasma.marginsseparator"
+          "org.kde.plama.icontasks"
+          # "org.kde.plasma.marginsseparator"
           # "org.kde.plasma.digitalclock"
         ];
       }
