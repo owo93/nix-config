@@ -1,0 +1,18 @@
+{ pkgs, ... }:
+let
+  username = "wilo";
+in
+{
+  imports = [ ../../modules/home ];
+
+  home.packages = with pkgs; [
+    lsd
+    zoxide
+    btop
+    yazi
+  ];
+
+  home.username = username;
+  home.homeDirectory = "/home/${username}";
+  home.stateVersion = "26.11";
+}
