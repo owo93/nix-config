@@ -2,6 +2,8 @@
   imports = [
     ./alacritty.nix
     ./git.nix
-    ./shell.nix
+    ./zsh.nix
+    ./nvim.nix
+    ./plasma.nix
   ];
 }

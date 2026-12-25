@@ -1,22 +1,24 @@
 {
-
   programs.alacritty = {
     enable = true;
     settings = {
+      terminal.osc52 = "CopyPaste";
       window = {
-        decorations = "None";
         padding = {
-          x = 4;
-          y = 4;
+          x = 12;
         };
       };
+
       font = {
         size = 12.0;
         normal = {
           family = "Commit Mono Nerd Font";
           style = "Regular";
         };
-
+        italic = {
+          family = "Commit Mono Nerd Font";
+          style = "Italic";
+        };
         offset.y = 8;
       };
     };

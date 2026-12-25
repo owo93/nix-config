@@ -1,7 +1,6 @@
 {
   imports = [
     ./fonts.nix
-    ./gpg.nix
-    ./nvim
+    ./packages.nix
   ];
 }

@@ -21,7 +21,7 @@ let
   );
 in
 {
-  environment.systemPackages = [
+  home.packages = [
     nvim
     pkgs.fd
     pkgs.ripgrep

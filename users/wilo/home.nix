@@ -3,6 +3,7 @@ let
   username = "wilo";
 in
 {
+  # import everythingg!
   imports = [ ../../modules/home ];
 
   home.packages = with pkgs; [

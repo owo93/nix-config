@@ -8,12 +8,16 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     nvim.url = "github:owo93/nvim.nix/main";
+    plasma-manager = {
+      url = "github:nix-community/plasma-manager";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.home-manager.follows = "home-manager";
+    };
   };
 
   outputs =
     {
       nixpkgs,
-      home-manager,
       ...
     }@inputs:
     {
@@ -22,9 +26,8 @@
         specialArgs = { inherit inputs; };
         modules = [
           ./hosts/nixos
-          ./modules
 
-          home-manager.nixosModules.home-manager
+          inputs.home-manager.nixosModules.home-manager
         ];
       };
     };
