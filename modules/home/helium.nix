@@ -7,6 +7,10 @@
     enable = true;
     policies = {
       "BrowserSignin" = 0;
+      "PasswordManagerEnabled" = false;
+      "SyncDisabled" = true;
+      "DefaultSearchProviderEnabled" = true;
+      "DefaultSearchProviderSearchURL" = "https://google.com/search?q={searchTerms}";
     };
   };
 }
