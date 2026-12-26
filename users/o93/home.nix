@@ -40,7 +40,7 @@
     stateVersion = "26.11";
     sessionVariables = {
       EDITOR = "nvim";
-      NH_OS_FLAKE = "/home/${username}/.config/nix-conf";
+      NH_HOME_FLAKE = "/home/${username}/.config/nix-conf";
     };
   };
 }
