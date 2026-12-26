@@ -4,7 +4,7 @@
     enableZshIntegration = true;
 
     defaultOptions = [
-      "--preview '[[ -f {} ]] && bat --color=always --paging=never -p {}"
+      "--preview '[[ -f {} ]] && bat --color=always --paging=never -p {}'"
       "--preview-window right:60%"
     ];
   };
