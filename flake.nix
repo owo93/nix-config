@@ -49,7 +49,6 @@
             };
           }
         ];
-
       };
 
       homeConfigurations."o93@Altadir" = mkHome {

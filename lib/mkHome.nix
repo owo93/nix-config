@@ -32,5 +32,4 @@ home-manager.lib.homeManagerConfiguration {
     ../users/${username}/home.nix
   ]
   ++ extraModules;
-
 }
