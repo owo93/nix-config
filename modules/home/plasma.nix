@@ -5,11 +5,11 @@
   programs.plasma = {
     enable = true;
     workspace = {
-      clickItemTo = "open";
       wallpaper = builtins.path {
         path = ../../assets/74851178_p0.png;
         name = "plasma-wallpaper";
       };
+      wallpaperFillMode = "preserveAspectCrop";
     };
     panels = [
       {
