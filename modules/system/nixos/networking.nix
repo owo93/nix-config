@@ -1,7 +1,4 @@
-{ hostname, ... }: {
-  networking = {
-    hostName = "${hostname}";
-    networkmanager.enable = true;
-  };
+{
+  networking.networkmanager.enable = true;
   programs.nm-applet.enable = true;
 }

@@ -1,5 +1,6 @@
 {
   username,
+  hostname,
   ...
 }:
 {
@@ -14,12 +15,13 @@
     ../../users/${username}
   ];
 
+  networking.hostName = hostname;
+
   # Use the systemd-boot EFI boot loader.
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
 
   services.printing.enable = true;
-  programs.zsh.enable = true;
 
   system.stateVersion = "26.11";
 }
