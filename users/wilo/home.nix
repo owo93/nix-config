@@ -1,4 +1,9 @@
-{ pkgs, username, ... }:
+{
+  pkgs,
+  config,
+  username,
+  ...
+}:
 {
   # import everythingg!
   imports = [ ../../modules/home ];
@@ -9,6 +14,7 @@
       enable = true;
       extraArgs = "--keep 5 --keep-since 3d";
     };
+    flake = "${config.home.homeDirectory}/.config/nix-conf";
   };
 
   home.packages = with pkgs; [
@@ -30,7 +36,7 @@
     stateVersion = "26.11";
     sessionVariables = {
       EDITOR = "nvim";
-      NH_OS_FLAKE = "/home/${username}/.config/nix-conf";
+      NH_OS_FLAKE = "${config.home.homeDirectory}/.config/nix-conf";
     };
   };
 }

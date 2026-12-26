@@ -1,6 +1,7 @@
 {
   pkgs,
   username,
+  config,
   ...
 }:
 {
@@ -16,6 +17,7 @@
       enable = true;
       extraArgs = "--keep 3 --keep-since 1d";
     };
+    flake = "${config.home.homeDirectory}/.config/nix-conf";
   };
 
   home.packages = with pkgs; [
@@ -40,7 +42,7 @@
     stateVersion = "26.11";
     sessionVariables = {
       EDITOR = "nvim";
-      NH_HOME_FLAKE = "/home/${username}/.config/nix-conf";
+      NH_HOME_FLAKE = "${config.home.homeDirectory}/.config/nix-conf";
     };
   };
 }
