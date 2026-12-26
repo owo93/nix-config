@@ -19,6 +19,8 @@
     ../../modules/home/zsh.nix
   ];
 
+  my.git.signingKey = "CAC8A59844846E91";
+
   programs.nh = {
     enable = true;
     clean = {
