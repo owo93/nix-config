@@ -1,23 +1,12 @@
-{ pkgs, inputs, ... }:
+{ pkgs, inputs, extraArgs ? { }, ... }:
 let
   nvim = (
-    inputs.nvim.lib.mkNeovim {
-      inherit pkgs;
-      modules = [
-        {
-          vim = {
-            theme = {
-              enable = true;
-              name = "solarized-osaka";
-              style = "dark";
-              transparent = false;
-            };
-
-            wakatime.enable = false;
-          };
-        }
-      ];
-    }
+    inputs.nvim.lib.mkNeovim (
+      {
+        inherit pkgs;
+      }
+      // extraArgs
+    )
   );
 in
 {

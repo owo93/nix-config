@@ -8,12 +8,18 @@
   hostname,
   system ? "x86_64-linux",
   extraModules ? [ ],
+  extraArgs ? { },
 }:
 nixpkgs.lib.nixosSystem {
   inherit system;
 
   specialArgs = {
-    inherit inputs hostname username;
+    inherit
+      inputs
+      hostname
+      username
+      extraArgs
+      ;
   };
 
   modules = [
@@ -27,7 +33,12 @@ nixpkgs.lib.nixosSystem {
         useGlobalPkgs = true;
         useUserPackages = true;
         extraSpecialArgs = {
-          inherit inputs hostname username;
+          inherit
+            inputs
+            hostname
+            username
+            extraArgs
+            ;
         };
         users.${username} = ../users/${username}/home.nix;
       };

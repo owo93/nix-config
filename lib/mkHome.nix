@@ -9,11 +9,17 @@
   hostname,
   system ? "x86_64-linux",
   extraModules ? [ ],
+  extraArgs ? { },
 }:
 home-manager.lib.homeManagerConfiguration {
   pkgs = nixpkgs.legacyPackages.${system};
   extraSpecialArgs = {
-    inherit inputs hostname username;
+    inherit
+      inputs
+      hostname
+      username
+      extraArgs
+      ;
   };
 
   modules = [

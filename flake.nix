@@ -36,6 +36,21 @@
         username = "wilo";
         hostname = "nixos";
         system = "x86_64-linux";
+        extraArgs = {
+          modules = [
+            {
+              vim = {
+                theme = {
+                  enable = true;
+                  name = "solarized-osaka";
+                  style = "dark";
+                  transparent = false;
+                };
+                wakatime.enable = false;
+              };
+            }
+          ];
+        };
       };
 
       homeConfigurations."o93@Altadir" = mkHome {
