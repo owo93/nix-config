@@ -6,6 +6,7 @@
 }:
 {
   imports = [
+    ../../modules/home/bat.nix
     ../../modules/home/direnv.nix
     ../../modules/home/fzf.nix
     ../../modules/home/nvim.nix
@@ -21,7 +22,6 @@
   };
 
   home.packages = with pkgs; [
-    bat
     btop
     lazygit
     lsd

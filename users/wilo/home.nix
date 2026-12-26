@@ -22,7 +22,6 @@
     zoxide
     btop
     yazi
-    bat
     lazygit
 
     wl-clipboard

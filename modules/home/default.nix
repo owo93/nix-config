@@ -1,6 +1,7 @@
 {
   imports = [
     ./alacritty.nix
+    ./bat.nix
     ./direnv.nix
     ./fzf.nix
     ./git.nix
