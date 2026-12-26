@@ -6,7 +6,18 @@
 }:
 {
   # import everythingg!
-  imports = [ ../../modules/home ];
+  imports = [
+    ../../modules/home/alacritty.nix
+    ../../modules/home/bat.nix
+    ../../modules/home/direnv.nix
+    ../../modules/home/fzf.nix
+    ../../modules/home/git.nix
+    ../../modules/home/gpg.nix
+    ../../modules/home/helium.nix
+    ../../modules/home/nvim.nix
+    ../../modules/home/plasma.nix
+    ../../modules/home/zsh.nix
+  ];
 
   programs.nh = {
     enable = true;
