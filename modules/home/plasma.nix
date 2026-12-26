@@ -19,6 +19,7 @@
         minLength = 640;
         height = 40;
         hiding = "dodgewindows";
+        opacity = "opaque";
         widgets = [
           "org.kde.plasma.kickoff"
           "org.kde.plasma.icontasks"

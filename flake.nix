@@ -13,6 +13,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.home-manager.follows = "home-manager";
     };
+    helium-flake.url = "github:oxcl/nix-flake-helium-browser";
   };
 
   outputs =

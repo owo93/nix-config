@@ -3,8 +3,9 @@
     ./alacritty.nix
     ./git.nix
     ./gpg.nix
-    ./zsh.nix
+    ./helium.nix
     ./nvim.nix
     ./plasma.nix
+    ./zsh.nix
   ];
 }

@@ -19,8 +19,6 @@
     bat
     lazygit
 
-    firefox
-
     wl-clipboard
     cliphist
     wl-clip-persist
