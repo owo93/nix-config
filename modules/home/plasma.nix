@@ -1,4 +1,4 @@
-{ inputs, ... }: {
+{ inputs, lib, ... }: {
   imports = [
     inputs.plasma-manager.homeModules.plasma-manager
   ];
@@ -11,6 +11,30 @@
       };
       wallpaperFillMode = "preserveAspectCrop";
     };
+
+    fonts =
+      lib.genAttrs
+        [
+          "general"
+          "toolbar"
+          "menu"
+          "windowTitle"
+        ]
+        (_: {
+          family = "IBM Plex Sans";
+          pointSize = 10;
+        })
+      // {
+        fixedWidth = {
+          family = "Commit Mono Nerd Font";
+          pointSize = 10;
+        };
+        small = {
+          family = "IBM Plex Sans";
+          pointSize = 8;
+        };
+      };
+
     panels = [
       {
         location = "top";
