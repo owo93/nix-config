@@ -1,8 +1,11 @@
 {
   services.xserver.xkb = {
-    layout = "us";
-    variant = "";
+    layout = "us,th";
+    variant = ",";
+    options = "grp:alt_shift_toggle";
   };
+
+  console.keyMap = "us";
 
   time.timeZone = "Asia/Bangkok";
 
