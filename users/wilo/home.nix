@@ -19,7 +19,25 @@
     ../../modules/home/zsh.nix
   ];
 
-  my.git.signingKey = "CAC8A59844846E91";
+  programs.git = {
+    signing.key = "CAC8A59844846E91";
+  };
+
+  programs.zsh = {
+    shellAliases = {
+      ls = "lsd";
+      ll = "ls -la";
+      lg = "lazygit";
+    };
+    oh-my-zsh = {
+      theme = "half-life";
+      plugins = [
+        "git"
+        "sudo"
+        "gpg-agent"
+      ];
+    };
+  };
 
   programs.nh = {
     enable = true;

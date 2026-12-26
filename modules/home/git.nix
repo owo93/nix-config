@@ -1,53 +1,49 @@
 {
-  pkgs,
   config,
   lib,
   ...
 }:
-let
-  cfg = config.my.git;
-in
 {
-  options.my.git.signingKey = lib.mkOption {
-    type = lib.types.nullOr lib.types.str;
-    default = null;
-    description = "GPG key ID used to sign Git commits and tags. Signing is disabled when null.";
-  };
-
-  config = {
-    programs.git = {
-      enable = true;
-      signing = {
-        key = cfg.signingKey;
-        signByDefault = cfg.signingKey != null;
-      };
-      lfs.enable = true;
-      settings = {
-        user = {
-          name = "owo93";
-          email = "iztyle30@gmail.com";
-        };
-
-        core = {
-          pager = "delta";
-          excludesFile = "${config.home.homeDirectory}/.gitignore_global";
-        };
-
-        interactive.diffFilter = "delta --color-only"; # TODO: setup delta with home-manager
-        url."git@github.com:" = {
-          pushInsteadOf = "https://github.com/";
-          insteadOf = "https://github.com/";
-        };
-
-        init.defaultBranch = "main";
-        merge.conflictStyle = "zdiff3";
-      }
-      // lib.optionalAttrs (cfg.signingKey != null) {
-        commit.gpgsign = true;
-        tag.gpgsign = true;
-      };
+  programs.git = {
+    enable = true;
+    lfs.enable = lib.mkDefault true;
+    signing = {
+      signByDefault = lib.mkDefault (config.programs.git.signing.key != null);
     };
 
-    home.packages = with pkgs; [ delta ];
+    settings = lib.mapAttrsRecursive (_: lib.mkDefault) {
+      user = {
+        name = lib.mkDefault "owo93";
+        email = lib.mkDefault "iztyle30@gmail.com";
+      };
+
+      core = {
+        excludesFile = "${config.home.homeDirectory}/.gitignore_global";
+      };
+
+      url."git@github.com:" = {
+        pushInsteadOf = "https://github.com/";
+        insteadOf = "https://github.com/";
+      };
+
+      url."git@codeberg.org:" = {
+        pushInsteadOf = "https://codeberg.org/";
+        insteadOf = "https://codeberg.org/";
+      };
+
+      alias = {
+        logg = "log --graph --abbrev-commit --decorate --format=format:'%C(bold blue)%h%C(reset) - %C(bold green)(%ar)%C(reset) %C(white)%s%C(reset) %C(dim white)- %an%C(reset)%C(auto)%d%C(reset)'";
+        undo = "reset --soft HEAD~1";
+        b = "!git for-each-ref --sort='-authordate' --format='%(authordate)%09%(objectname:short)%09%(refname)' refs/heads | sed -e 's-refs/heads/--'";
+      };
+
+      init.defaultBranch = "main";
+      merge.conflictStyle = "zdiff3";
+    };
+  };
+
+  programs.delta = {
+    enable = lib.mkDefault true;
+    enableGitIntegration = lib.mkDefault true;
   };
 }

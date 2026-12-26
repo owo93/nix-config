@@ -9,8 +9,13 @@
     ../../modules/home/bat.nix
     ../../modules/home/direnv.nix
     ../../modules/home/fzf.nix
+    ../../modules/home/git.nix
     ../../modules/home/nvim.nix
   ];
+
+  programs.git = {
+    signing.key = "063E1C132547D218";
+  };
 
   programs.nh = {
     enable = true;
@@ -27,8 +32,8 @@
     lsd
     yazi
     ripgrep
+    delta
     glow
-    zoxide
 
     watchexec
 
