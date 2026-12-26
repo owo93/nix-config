@@ -1,10 +1,10 @@
 { pkgs, ... }: {
   programs.gpg.enable = true;
-  programs.gnupg.agent = {
+  services.gpg-agent = {
     enable = true;
-    pinentryPackage = pkgs.pinentry-egui;
+    pinentry.package = pkgs.pinentry-egui;
 
-    enableSSHSupport = true;
+    enableSshSupport = true;
     enableZshIntegration = true;
   };
 }

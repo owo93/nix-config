@@ -19,7 +19,7 @@
         hiding = "dodgewindows";
         widgets = [
           "org.kde.plasma.kickoff"
-          "org.kde.plama.icontasks"
+          "org.kde.plasma.icontasks"
           # "org.kde.plasma.marginsseparator"
           # "org.kde.plasma.digitalclock"
         ];
