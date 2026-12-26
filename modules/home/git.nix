@@ -5,7 +5,7 @@
       key = "CAC8A59844846E91";
       signByDefault = true;
     };
-
+    lfs.enable = true;
     settings = {
       user = {
         name = "owo93";
