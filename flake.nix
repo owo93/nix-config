@@ -18,26 +18,23 @@
   outputs =
     {
       nixpkgs,
+      home-manager,
       ...
     }@inputs:
+    let
+      mkSystem = import ./lib/mkSystem.nix {
+        inherit nixpkgs inputs;
+      };
+
+      mkHome = import ./lib/mkHome.nix {
+        inherit nixpkgs home-manager inputs;
+      };
+    in
     {
-      nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
+      nixosConfigurations.nixos = mkSystem {
+        username = "wilo";
+        hostname = "nixos";
         system = "x86_64-linux";
-        specialArgs = { inherit inputs; };
-        modules = [
-          ./hosts/nixos
-
-          inputs.home-manager.nixosModules.home-manager
-
-          {
-            home-manager = {
-              useGlobalPkgs = true;
-              useUserPackages = true;
-              extraSpecialArgs = { inherit inputs; };
-              users.wilo = ./users/wilo/home.nix;
-            };
-          }
-        ];
       };
     };
 }

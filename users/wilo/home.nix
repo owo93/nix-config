@@ -1,10 +1,15 @@
-{ pkgs, ... }:
-let
-  username = "wilo";
-in
+{ pkgs, username, ... }:
 {
   # import everythingg!
   imports = [ ../../modules/home ];
+
+  programs.nh = {
+    enable = true;
+    clean = {
+      enable = true;
+      extraArgs = "--keep 5 --keep-since 3d";
+    };
+  };
 
   home.packages = with pkgs; [
     lsd
@@ -17,11 +22,12 @@ in
     firefox
   ];
 
-  home.sessionVariables = {
-    EDITOR = "nvim";
+  home = {
+    username = username;
+    homeDirectory = "/home/${username}";
+    stateVersion = "26.11";
+    sessionVariables = {
+      EDITOR = "nvim";
+    };
   };
-
-  home.username = username;
-  home.homeDirectory = "/home/${username}";
-  home.stateVersion = "26.11";
 }
