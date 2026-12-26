@@ -5,11 +5,9 @@
 }:
 {
   imports = [
-    ../../direnv.nix
-    ../../fzf.nix
     ../../modules/home/direnv.nix
     ../../modules/home/fzf.nix
-    ../../nvim.nix
+    ../../modules/home/nvim.nix
   ];
 
   programs.nh = {
