@@ -1,13 +1,14 @@
-{ pkgs, inputs, extraArgs ? { }, ... }:
+{
+  pkgs,
+  inputs,
+  extraArgs ? { },
+  ...
+}:
 let
-  nvim = (
-    inputs.nvim.lib.mkNeovim (
-      {
-        inherit pkgs;
-      }
-      // extraArgs
-    )
-  );
+  nvim = inputs.nvim.lib.mkNeovim {
+    inherit pkgs;
+    modules = extraArgs.modules or [ ];
+  };
 in
 {
   home.packages = [

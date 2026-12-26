@@ -32,25 +32,24 @@
       };
     in
     {
-      nixosConfigurations.nixos = mkSystem {
+      nixosConfigurations."nixos" = mkSystem {
         username = "wilo";
         hostname = "nixos";
         system = "x86_64-linux";
-        extraArgs = {
-          modules = [
-            {
-              vim = {
-                theme = {
-                  enable = true;
-                  name = "solarized-osaka";
-                  style = "dark";
-                  transparent = false;
-                };
-                wakatime.enable = false;
+        extraArgs.modules = [
+          {
+            vim = {
+              theme = {
+                enable = true;
+                name = "solarized-osaka";
+                style = "dark";
+                transparent = false;
               };
-            }
-          ];
-        };
+              wakatime.enable = false; # NOTE: don't forget to re-enable
+            };
+          }
+        ];
+
       };
 
       homeConfigurations."o93@Altadir" = mkHome {
