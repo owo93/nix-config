@@ -17,7 +17,10 @@ nixpkgs.lib.nixosSystem {
   };
 
   modules = [
-    ../hosts/${hostname}
+    {
+      nixpkgs.config.allowUnfree = true;
+    }
+
     inputs.home-manager.nixosModules.home-manager
     {
       home-manager = {
@@ -26,10 +29,11 @@ nixpkgs.lib.nixosSystem {
         extraSpecialArgs = {
           inherit inputs hostname username;
         };
-
         users.${username} = ../users/${username}/home.nix;
       };
     }
+
+    ../hosts/${hostname}
   ]
   ++ extraModules;
 }

@@ -19,6 +19,7 @@ home-manager.lib.homeManagerConfiguration {
   modules = [
     {
       home = { inherit username; };
+      nixpkgs.config.allowUnfree = true;
     }
 
     ../hosts/${hostname}

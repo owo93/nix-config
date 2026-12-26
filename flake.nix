@@ -37,5 +37,11 @@
         hostname = "nixos";
         system = "x86_64-linux";
       };
+
+      homeConfigurations.Altadir = mkHome {
+        hostname = "Altadir";
+        username = "o93";
+        system = "x86_64-linux";
+      };
     };
 }

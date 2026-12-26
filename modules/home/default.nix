@@ -1,6 +1,8 @@
 {
   imports = [
     ./alacritty.nix
+    ./direnv.nix
+    ./fzf.nix
     ./git.nix
     ./gpg.nix
     ./helium.nix
