@@ -32,6 +32,7 @@
     oh-my-zsh = {
       theme = "half-life";
       plugins = [
+        "z"
         "git"
         "sudo"
         "gpg-agent"
@@ -50,7 +51,6 @@
 
   home.packages = with pkgs; [
     lsd
-    zoxide
     btop
     yazi
     lazygit
