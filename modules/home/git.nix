@@ -58,6 +58,9 @@
   programs.delta = {
     enable = lib.mkDefault true;
     enableGitIntegration = lib.mkDefault true;
-    options.features = "mellow-barbet";
+    options = {
+      navigate = true;
+      features = "mellow-barbet";
+    };
   };
 }
