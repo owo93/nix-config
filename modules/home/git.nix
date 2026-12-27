@@ -11,6 +11,10 @@
       signByDefault = lib.mkDefault (config.programs.git.signing.key != null);
     };
 
+    includes = [
+      { path = "${config.programs.delta.package.src}/themes.gitconfig"; }
+    ];
+
     settings = lib.mapAttrsRecursive (_: lib.mkDefault) {
       user = {
         name = lib.mkDefault "owo93";
@@ -45,5 +49,6 @@
   programs.delta = {
     enable = lib.mkDefault true;
     enableGitIntegration = lib.mkDefault true;
+    options.features = "mellow-barbet";
   };
 }
