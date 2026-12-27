@@ -45,6 +45,7 @@
     username = username;
     homeDirectory = "/home/${username}";
     stateVersion = "26.11";
+    backupFileExtension = "backup";
     sessionVariables = {
       EDITOR = "nvim";
       NH_HOME_FLAKE = "${config.home.homeDirectory}/.config/nix-conf";
