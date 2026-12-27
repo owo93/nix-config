@@ -7,7 +7,7 @@
       url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    nvim.url = "github:owo93/nvim.nix/main";
+    nvim.url = "git+https://codeberg.org/owo93/nvim.nix.git?ref=main";
     plasma-manager = {
       url = "github:nix-community/plasma-manager";
       inputs.nixpkgs.follows = "nixpkgs";

@@ -205,16 +205,16 @@
       "locked": {
         "lastModified": 1798356235,
         "narHash": "sha256-KQTnlnDA7WPzu+tslWQ49tu5HxlAtiFyu8tB6r47Ufw=",
-        "owner": "owo93",
-        "repo": "nvim.nix",
+        "ref": "main",
         "rev": "e2465a033f7e1c28046b302b68496fab2be2d31c",
-        "type": "github"
+        "revCount": 95,
+        "type": "git",
+        "url": "https://codeberg.org/owo93/nvim.nix.git"
       },
       "original": {
-        "owner": "owo93",
         "ref": "main",
-        "repo": "nvim.nix",
-        "type": "github"
+        "type": "git",
+        "url": "https://codeberg.org/owo93/nvim.nix.git"
       }
     },
     "plasma-manager": {
