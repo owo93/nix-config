@@ -46,6 +46,15 @@
     };
   };
 
+  programs.lazygit = {
+    enable = true;
+    settings = {
+      git.diffRenderers = [
+        { command = "delta --dark --paging=never"; }
+      ];
+    };
+  };
+
   programs.delta = {
     enable = lib.mkDefault true;
     enableGitIntegration = lib.mkDefault true;
