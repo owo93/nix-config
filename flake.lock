@@ -203,11 +203,11 @@
         "treefmt-nix": "treefmt-nix"
       },
       "locked": {
-        "lastModified": 1798354566,
-        "narHash": "sha256-FEO8AX2+wcKmbGKkvcmpJ8wUi2Zq2T88zl48pu9atgc=",
+        "lastModified": 1798356235,
+        "narHash": "sha256-KQTnlnDA7WPzu+tslWQ49tu5HxlAtiFyu8tB6r47Ufw=",
         "owner": "owo93",
         "repo": "nvim.nix",
-        "rev": "b6b8dc79622db64795508d30fe6843110c465a71",
+        "rev": "e2465a033f7e1c28046b302b68496fab2be2d31c",
         "type": "github"
       },
       "original": {
