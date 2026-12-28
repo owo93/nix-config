@@ -17,8 +17,8 @@
 
     settings = lib.mapAttrsRecursive (_: lib.mkDefault) {
       user = {
-        name = lib.mkDefault "owo93";
-        email = lib.mkDefault "iztyle30@gmail.com";
+        name = "owo93";
+        email = "iztyle30@gmail.com";
       };
 
       core = {
@@ -27,12 +27,10 @@
 
       url."git@github.com:" = {
         pushInsteadOf = "https://github.com/";
-        insteadOf = "https://github.com/";
       };
 
       url."git@codeberg.org:" = {
         pushInsteadOf = "https://codeberg.org/";
-        insteadOf = "https://codeberg.org/";
       };
 
       alias = {
