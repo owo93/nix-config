@@ -8,7 +8,7 @@
     workspace = {
       lookAndFeel = "org.kde.breezedark.desktop";
       wallpaper = builtins.path {
-        path = ../../assets/74851178_p0.png;
+        path = ../../assets/bocchi.jpg;
         name = "plasma-wallpaper";
       };
       wallpaperFillMode = "preserveAspectCrop";
