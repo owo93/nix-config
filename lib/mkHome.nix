@@ -28,7 +28,7 @@ home-manager.lib.homeManagerConfiguration {
       nixpkgs.config.allowUnfree = true;
     }
 
-    ../hosts/${hostname}
+    ../hosts/home/${hostname}
     ../users/${username}/home.nix
   ]
   ++ extraModules;

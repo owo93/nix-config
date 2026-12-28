@@ -33,7 +33,7 @@
     in
     {
       nixosConfigurations."nixos" = mkSystem {
-        username = "wilo";
+        users = [ "wilo" ];
         hostname = "nixos";
         system = "x86_64-linux";
         extraArgs.modules = [

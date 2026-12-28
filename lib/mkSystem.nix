@@ -4,22 +4,20 @@
   ...
 }:
 {
-  username,
   hostname,
+  users,
   system ? "x86_64-linux",
   extraModules ? [ ],
   extraArgs ? { },
 }:
+let
+  inherit (nixpkgs) lib;
+in
 nixpkgs.lib.nixosSystem {
   inherit system;
 
   specialArgs = {
-    inherit
-      inputs
-      hostname
-      username
-      extraArgs
-      ;
+    inherit inputs hostname extraArgs;
   };
 
   modules = [
@@ -34,18 +32,17 @@ nixpkgs.lib.nixosSystem {
         useUserPackages = true;
         backupFileExtension = "backup";
         extraSpecialArgs = {
-          inherit
-            inputs
-            hostname
-            username
-            extraArgs
-            ;
+          inherit inputs hostname extraArgs;
         };
-        users.${username} = ../users/${username}/home.nix;
+        users = lib.genAttrs users (username: {
+          _module.args.username = username;
+          imports = [ ../users/${username}/home.nix ];
+        });
       };
     }
 
-    ../hosts/${hostname}
+    ../hosts/nixos/${hostname}
   ]
+  ++ map (username: import ../users/${username} { inherit username; }) users
   ++ extraModules;
 }

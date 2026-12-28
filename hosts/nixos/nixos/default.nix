@@ -1,5 +1,4 @@
 {
-  username,
   hostname,
   ...
 }:
@@ -7,12 +6,10 @@
   imports = [
     # Include the results of the hardware scan.
     ./hardware-configuration.nix
-    ../../modules/system/shared
-    ../../modules/system/nixos/desktop.nix
-    ../../modules/system/nixos/audio.nix
-    ../../modules/system/nixos/networking.nix
-
-    ../../users/${username}
+    ../../../modules/system/shared
+    ../../../modules/system/nixos/desktop.nix
+    ../../../modules/system/nixos/audio.nix
+    ../../../modules/system/nixos/networking.nix
   ];
 
   networking.hostName = hostname;

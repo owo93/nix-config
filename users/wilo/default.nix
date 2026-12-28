@@ -1,4 +1,5 @@
-{ pkgs, username, ... }:
+{ username }:
+{ pkgs, ... }:
 {
   programs.zsh.enable = true;
   users.users.${username} = {
