@@ -10,7 +10,6 @@ let
     modules = [
       {
         vim.lsp.servers.nixd.settings.nixd.options = {
-          nixos.expr = "(builtins.getFlake (toString ./.)).nixosConfigurations.nixos.options";
           nvf.expr = pkgs.lib.mkForce ''
             let
               flake = builtins.getFlake (toString ./.);
