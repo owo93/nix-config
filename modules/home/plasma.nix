@@ -4,7 +4,9 @@
   ];
   programs.plasma = {
     enable = true;
+    overrideConfig = true;
     workspace = {
+      lookAndFeel = "org.kde.breezedark.desktop";
       wallpaper = builtins.path {
         path = ../../assets/74851178_p0.png;
         name = "plasma-wallpaper";
@@ -45,7 +47,9 @@
         hiding = "dodgewindows";
         opacity = "opaque";
         widgets = [
-          "org.kde.plasma.kickoff"
+          {
+            kickoff.icon = "nix-snowflake";
+          }
           "org.kde.plasma.icontasks"
           "org.kde.plasma.marginsseparator"
           "org.kde.plasma.systemtray"
@@ -53,6 +57,8 @@
         ];
       }
     ];
+
+    krunner.position = "center";
 
     # hide all desktop icons
     startup.desktopScript."wallpaperLayout" = {
