@@ -1,16 +1,15 @@
 {
   pkgs,
-  username,
   config,
   ...
 }:
 {
   imports = [
-    ../../modules/home/bat.nix
-    ../../modules/home/direnv.nix
-    ../../modules/home/fzf.nix
-    ../../modules/home/git.nix
-    ../../modules/home/nvim.nix
+    ../modules/home/bat.nix
+    ../modules/home/direnv.nix
+    ../modules/home/fzf.nix
+    ../modules/home/git.nix
+    ../modules/home/nvim.nix
   ];
 
   programs.git = {
@@ -42,8 +41,8 @@
   ];
 
   home = {
-    username = username;
-    homeDirectory = "/home/${username}";
+    username = "o93";
+    homeDirectory = "/home/o93";
     stateVersion = "26.11";
     backupFileExtension = "backup";
     sessionVariables = {

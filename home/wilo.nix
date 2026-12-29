@@ -1,22 +1,21 @@
 {
   pkgs,
   config,
-  username,
   ...
 }:
 {
   # import everythingg!
   imports = [
-    ../../modules/home/alacritty.nix
-    ../../modules/home/bat.nix
-    ../../modules/home/direnv.nix
-    ../../modules/home/fzf.nix
-    ../../modules/home/git.nix
-    ../../modules/home/gpg.nix
-    ../../modules/home/helium.nix
-    ../../modules/home/nvim.nix
-    ../../modules/home/plasma.nix
-    ../../modules/home/zsh.nix
+    ../modules/home/alacritty.nix
+    ../modules/home/bat.nix
+    ../modules/home/direnv.nix
+    ../modules/home/fzf.nix
+    ../modules/home/git.nix
+    ../modules/home/gpg.nix
+    ../modules/home/helium.nix
+    ../modules/home/nvim.nix
+    ../modules/home/plasma.nix
+    ../modules/home/zsh.nix
   ];
 
   programs.git = {
@@ -61,8 +60,8 @@
   ];
 
   home = {
-    username = username;
-    homeDirectory = "/home/${username}";
+    username = "wilo";
+    homeDirectory = "/home/wilo";
     stateVersion = "26.11";
     sessionVariables = {
       EDITOR = "nvim";

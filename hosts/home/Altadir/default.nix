@@ -1,3 +1,0 @@
-{ ... }: {
-  # this is WSL Ubuntu host, no nixos options here...
-}

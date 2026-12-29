@@ -48,7 +48,7 @@
         };
 
         hosts.nixos = {
-          path = ./hosts/nixos/nixos;
+          path = ./hosts/nixos;
           specialArgs = {
             extraArgs = {
               modules = [
@@ -73,17 +73,13 @@
         pkgs = nixpkgs.legacyPackages.x86_64-linux;
         extraSpecialArgs = {
           inherit inputs;
-          hostname = "Altadir";
-          username = "o93";
           extraArgs = { };
         };
         modules = [
           {
-            home = { username = "o93"; };
             nixpkgs.config.allowUnfree = true;
           }
-          ./hosts/home/Altadir
-          ./users/o93/home.nix
+          ./home/o93.nix
         ];
       };
     };
