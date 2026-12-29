@@ -1,10 +1,9 @@
-{ username }:
 { pkgs, ... }:
 {
   programs.zsh.enable = true;
-  users.users.${username} = {
+  users.users.wilo = {
     isNormalUser = true;
-    description = username;
+    description = "wilo";
     shell = pkgs.zsh;
     extraGroups = [
       "networkmanager"
