@@ -47,33 +47,13 @@
           ];
         };
 
-        hosts.nixos = {
-          path = ./hosts/nixos;
-          specialArgs = {
-            extraArgs = {
-              modules = [
-                {
-                  vim = {
-                    theme = {
-                      enable = true;
-                      name = "solarized-osaka";
-                      style = "dark";
-                      transparent = false;
-                    };
-                    wakatime.enable = false; # NOTE: don't forget to re-enable
-                  };
-                }
-              ];
-            };
-          };
-        };
+        hosts.nixos.path = ./hosts/nixos;
       };
 
       flake.homeConfigurations."o93@Altadir" = home-manager.lib.homeManagerConfiguration {
         pkgs = nixpkgs.legacyPackages.x86_64-linux;
         extraSpecialArgs = {
           inherit inputs;
-          extraArgs = { };
         };
         modules = [
           {

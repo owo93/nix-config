@@ -1,6 +1,5 @@
 {
   inputs,
-  extraArgs ? { },
   pkgs,
   ...
 }:
@@ -35,7 +34,7 @@
     useUserPackages = true;
     backupFileExtension = "backup";
     extraSpecialArgs = {
-      inherit inputs extraArgs;
+      inherit inputs;
     };
     users.wilo = {
       imports = [ ../../home/wilo.nix ];

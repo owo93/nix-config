@@ -18,6 +18,20 @@
     ../modules/home/zsh.nix
   ];
 
+  local.nvim.modules = [
+    {
+      vim = {
+        theme = {
+          enable = true;
+          name = "solarized-osaka";
+          style = "dark";
+          transparent = false;
+        };
+        wakatime.enable = false;
+      };
+    }
+  ];
+
   programs.git = {
     signing.key = "CAC8A59844846E91";
   };
