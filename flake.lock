@@ -238,18 +238,17 @@
         "treefmt-nix": "treefmt-nix"
       },
       "locked": {
-        "lastModified": 1798637952,
-        "narHash": "sha256-ftVbgdEWwoUjcI/6MLFj6HSH2VJ2xbjkbQywNPfynQ8=",
-        "ref": "main",
-        "rev": "d234d8e91beb0b7a73bf424e4b0b5479d839dcee",
-        "revCount": 98,
+        "lastModified": 1798662982,
+        "narHash": "sha256-ivR6eDon3wtq57rXrJYZwt/5n3BhwhvBvkgzZsrro8w=",
+        "ref": "refs/heads/main",
+        "rev": "2507a09f531d925fe2de419ed51c33c0dc3ae5d1",
+        "revCount": 99,
         "type": "git",
-        "url": "https://codeberg.org/owo93/nvim.nix.git"
+        "url": "ssh://git@codeberg.org/owo93/nvim.nix.git"
       },
       "original": {
-        "ref": "main",
         "type": "git",
-        "url": "https://codeberg.org/owo93/nvim.nix.git"
+        "url": "ssh://git@codeberg.org/owo93/nvim.nix.git"
       }
     },
     "plasma-manager": {

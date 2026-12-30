@@ -12,7 +12,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     easy-hosts.url = "github:tgirlcloud/easy-hosts";
-    nvim.url = "git+https://codeberg.org/owo93/nvim.nix.git?ref=main";
+    nvim.url = "git+ssh://git@codeberg.org/owo93/nvim.nix.git";
     plasma-manager = {
       url = "github:nix-community/plasma-manager";
       inputs.nixpkgs.follows = "nixpkgs";
