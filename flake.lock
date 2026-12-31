@@ -238,11 +238,11 @@
         "treefmt-nix": "treefmt-nix"
       },
       "locked": {
-        "lastModified": 1798662982,
-        "narHash": "sha256-ivR6eDon3wtq57rXrJYZwt/5n3BhwhvBvkgzZsrro8w=",
+        "lastModified": 1798693705,
+        "narHash": "sha256-CM0D4Jeq1XrsTrSaZnVJSIw3MiafveZZdpy7PFYRDVY=",
         "ref": "refs/heads/main",
-        "rev": "2507a09f531d925fe2de419ed51c33c0dc3ae5d1",
-        "revCount": 99,
+        "rev": "677a2df1134146dbdfa2bbf4afe9a36fbb396ea1",
+        "revCount": 100,
         "type": "git",
         "url": "ssh://git@codeberg.org/owo93/nvim.nix.git"
       },
