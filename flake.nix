@@ -19,6 +19,7 @@
       inputs.home-manager.follows = "home-manager";
     };
     helium-flake.url = "github:oxcl/nix-flake-helium-browser";
+    iets.url = "github:numtide/iets";
   };
 
   outputs =

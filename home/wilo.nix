@@ -1,6 +1,7 @@
 {
   pkgs,
   config,
+  inputs,
   ...
 }:
 {
@@ -71,6 +72,8 @@
     wl-clipboard
     cliphist
     wl-clip-persist
+
+    inputs.iets.packages.${pkgs.stdenv.hostPlatform.system}.default
   ];
 
   home = {

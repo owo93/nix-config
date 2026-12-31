@@ -1,6 +1,7 @@
 {
   pkgs,
   config,
+  inputs,
   ...
 }:
 {
@@ -38,6 +39,8 @@
 
     pnpm
     tack
+
+    inputs.iets.packages.${pkgs.stdenv.hostPlatform.system}.default
   ];
 
   home = {
